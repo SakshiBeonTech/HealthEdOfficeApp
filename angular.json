@@ -80,11 +80,11 @@
                 "bundleName": "theme-dark"
               },
               {
-                "input": "src/crudApp/theme/styles/variables-light.scss",
+                "input": "src/queryMappingApp/theme/styles/variables-light.scss",
                 "bundleName": "theme-light"
               },
               {
-                "input": "src/crudApp/theme/styles/variables-dark.scss",
+                "input": "src/queryMappingApp/theme/styles/variables-dark.scss",
                 "bundleName": "theme-dark"
               }
             ],

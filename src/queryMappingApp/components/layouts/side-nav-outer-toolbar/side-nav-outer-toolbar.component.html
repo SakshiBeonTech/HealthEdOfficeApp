@@ -1,0 +1,39 @@
+<app-header
+  class="layout-header"
+  [menuToggleEnabled]="true"
+  (menuToggle)="menuOpened = !menuOpened"
+  [title]="'Query Mapping App'"
+  [IsLaunchFromFHIR]="isLaunchFromFHIR"
+>
+</app-header>
+
+<dx-drawer
+  class="layout-body"
+  position="before"
+  [closeOnOutsideClick]="shaderEnabled"
+  [openedStateMode]="menuMode"
+  [revealMode]="menuRevealMode"
+  [minSize]="minMenuSize"
+  [shading]="shaderEnabled"
+  [(opened)]="menuOpened"
+>
+<div *ngIf="!isLaunchFromFHIR">
+  <side-navigation-menu
+    [compactMode]="!menuOpened"
+    [selectedItem]="selectedRoute"
+    class="dx-swatch-additional"
+    *dxTemplate="let dataMenu of 'panel'"
+    (selectedItemChanged)="navigationChanged($event)"
+    (openMenu)="navigationClick()"
+  >
+    <app-footer>
+      <img src="assets/icons/nuteklogo.png"><br />
+      Copyright © {{ appInfo.currentYear }}
+  </app-footer>
+  </side-navigation-menu>
+</div>
+
+  <div class="content">
+    <router-outlet></router-outlet>
+  </div>
+</dx-drawer>

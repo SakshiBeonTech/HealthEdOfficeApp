@@ -3,14 +3,14 @@ import { enableProdMode } from '@angular/core';
 import { platformBrowserDynamic } from '@angular/platform-browser-dynamic';
 
 import { environment } from './environments/environment';
-import { CrudAppModule } from './crudApp/main/crudApp.module';
+import { QueryMappingAppModule } from './queryMappingApp/main/queryMappingApp.module';
 
 if (environment.production) {
   enableProdMode();
 }
 
 themes.initialized(() => {
-  platformBrowserDynamic().bootstrapModule(CrudAppModule)
+  platformBrowserDynamic().bootstrapModule(QueryMappingAppModule)
     .catch((err) => console.error(err));
 
 });
