@@ -1,0 +1,22 @@
+<dx-popup title="Provider Lookup" [(visible)]="visible" [fullScreen]="!!(screen.xSmallScreenChanged | async)"
+    [width]="1000" [wrapperAttr]="getWrapperAttrs | apply: wrapperAttr" (onHidden)="close()" height="auto"
+    class="popup-with-shadow">
+    <div class="view-wrapper" style="height: 600px;">
+        <dx-data-grid class="grid" noDataText="" height="100%" [dataSource]="dataSource" [allowColumnReordering]="true"
+            [focusedRowEnabled]="true" [showBorders]="true" [showRowLines]="true" [showColumnLines]="true"
+            [rowAlternationEnabled]="true" (onRowClick)="rowClick($event)" [columnAutoWidth]="true" width="100%">
+            <dxo-load-panel [showPane]="false"></dxo-load-panel>
+            <dxo-scrolling mode="virtual"></dxo-scrolling>
+            <dxo-sorting mode="multiple"></dxo-sorting>
+            <dxo-filter-row [visible]="true"></dxo-filter-row>
+            <dxo-header-filter [visible]="true"></dxo-header-filter>
+            <dxo-toolbar>
+                <dxi-item location="before">
+                    <div class="grid-header"></div>
+                </dxi-item>
+            </dxo-toolbar>
+            <dxi-column dataField="alternateId" caption="Id" [width]="140"></dxi-column>
+            <dxi-column dataField="providerName" caption="Provider" [minWidth]="150"></dxi-column>
+        </dx-data-grid>
+    </div>
+</dx-popup>

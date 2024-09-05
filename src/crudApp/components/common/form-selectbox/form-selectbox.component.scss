@@ -1,0 +1,24 @@
+.form-selectbox {
+    &.dx-selectbox {
+      &.form-editor {
+        // Customize the styling for the select box container
+        margin-left: 0;
+      }
+  
+      &.form-editor-input {
+        // Customize the styling for the select box input
+        margin-left: 0;
+      }
+  
+      &::ng-deep {
+        // Apply the styles to the select box icon
+        .form-editor-icon:first-child {
+          margin-left: 0;
+          pointer-events: none;
+          border-color: transparent;
+          background-color: transparent;
+        }
+      }
+    }
+  }
+  

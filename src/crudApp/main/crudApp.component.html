@@ -1,0 +1,7 @@
+<router-outlet></router-outlet>
+<dx-popup title="Session Expiration Alert!" [(visible)]="popupvisible" 
+    [width]="400" height="auto"
+    class="popup-with-shadow">
+    <p><strong>{{idleState}}</strong></p>
+    <button (click)="reset()" *ngIf="popupvisible">Refresh</button>
+</dx-popup>

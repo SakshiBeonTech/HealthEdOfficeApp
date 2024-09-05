@@ -1,0 +1,12 @@
+version: '3.9'
+services:
+  referraltrack:
+    container_name: referral-track-web-azure
+    build:
+      dockerfile: Dockerfile
+      context: .
+    environment:
+      NODE_ENV: development
+      PORT: 4200
+    ports:
+      - "4200:4200"

@@ -1,0 +1,16 @@
+<dx-text-box 
+[id]="elementId"
+[(value)]="value" 
+stylingMode="filled" 
+valueChangeEvent="keyup input change" 
+[label]="label"
+[readOnly]="!isEditing" 
+[mask]="mask"
+[(mode)]="passwordMode"
+[elementAttr]="{ class: 'form-editor' }"
+[inputAttr]="{ class: 'form-editor-input' }"
+(onValueChanged)="valueChanged($event)"
+>
+<dx-validator [validationRules]="validators"></dx-validator>
+<dxi-button *ngIf="icon" name="icon" location="before" [options]="{ icon: icon, elementAttr: { class: 'form-editor-icon' } }"></dxi-button>
+</dx-text-box>

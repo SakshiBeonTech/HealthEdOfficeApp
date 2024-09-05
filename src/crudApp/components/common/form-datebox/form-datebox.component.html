@@ -1,0 +1,13 @@
+<dx-date-box
+[value]="value"
+[readOnly]="!isEditing"
+[label]="label"
+[elementAttr]="{class: 'form-editor'}"
+[inputAttr]="{class: 'form-editor-input'}"
+stylingMode="filled"
+placeholder="mm/dd/yyyy"
+displayFormat="MM/dd/y"
+pickerType="calendar"
+type="date"
+(onValueChanged)="onValueChanged($event)">
+</dx-date-box>

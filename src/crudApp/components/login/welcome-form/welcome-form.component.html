@@ -1,0 +1,13 @@
+<div *ngIf="matchedUserId; else error">
+    <!-- Sign-in form can be placed here -->
+    <h5>Welcome to our platform!</h5>
+    <p>Your email has been verified.</p>
+    <p>Please wait for your privelages to authenticated by organization</p>
+  </div>
+  
+  <ng-template #error>
+    <div>
+      <p>Sorry, the provided link is invalid.</p>
+      <p>Please check the link or contact support for assistance.</p>
+    </div>
+  </ng-template>

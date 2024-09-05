@@ -1,0 +1,99 @@
+<div id="contact-form">
+  <dx-validation-group>
+    <dx-form id="form">
+      <dxi-item itemType="group" [colCount]="3" caption="Patient Details" [colSpan]="2" cssClass="first-group1">
+        <dxi-item>
+          <form-textbox *dxTemplate label="Alternate Id" [(value)]="patient.alternateid"></form-textbox>
+        </dxi-item>
+        <dxi-item>
+          <form-textbox *dxTemplate label="Organization" [(value)]="patient.organization"></form-textbox>
+        </dxi-item>
+        
+        <dxi-item>
+          <div class="patient-entry-buttons-container">
+            <dx-button text="Save" stylingMode="contained" type="default" (click)="submitForm()"></dx-button>
+          </div>
+        </dxi-item>
+        <dxi-item>
+          <form-textbox *dxTemplate label="First Name" [(value)]="patient.firstName"></form-textbox>
+        </dxi-item>
+        <dxi-item>
+          <form-textbox *dxTemplate label="Middle Name" [(value)]="patient.middlename" [validators]="[]"></form-textbox>
+        </dxi-item>
+        <dxi-item>
+          <form-textbox *dxTemplate label="Last Name" [(value)]="patient.lastName"></form-textbox>
+        </dxi-item>
+        <dxi-item>
+          <form-datebox [label]="'Date of Birth'" [(value)]="patient.birthDate"></form-datebox>
+        </dxi-item>
+        <dxi-item>
+          <form-selectbox *dxTemplate label="Gender" [(value)]="patient.genders" [dataSource]="patientgenders"
+            displayExpr="text" valueExpr="value"></form-selectbox>
+        </dxi-item>
+        <dxi-item>
+          <form-selectbox *dxTemplate label="Maritial Status" [(value)]="patient.maritialstatus"
+            [dataSource]="patientmaritialstatus" displayExpr="text" valueExpr="value"></form-selectbox>
+        </dxi-item>
+      </dxi-item>
+
+      <dxi-item itemType="group" [colCount]="2">
+        <dxi-item itemType="group" cssClass="second-group" caption="Contact Details">
+          <dxo-col-count-by-screen [xs]="1" [sm]="3" [md]="3" [lg]="3"></dxo-col-count-by-screen>
+          <dxi-item [colSpan]="2">
+            <form-textbox *dxTemplate label="Address" [(value)]="patient.address"></form-textbox>
+          </dxi-item>
+          <dxi-item>
+            <form-textbox *dxTemplate label="City" [(value)]="patient.city"></form-textbox>
+          </dxi-item>
+          <dxi-item>
+            <form-textbox *dxTemplate label="State" [(value)]="patient.state"></form-textbox>
+          </dxi-item>
+          <dxi-item>
+            <form-textbox *dxTemplate label="Zip Code" [(value)]="patient.zipcode"></form-textbox>
+          </dxi-item>
+          <dxi-item>
+            <form-textbox *dxTemplate label="Email" [(value)]="patient.email"
+              [validators]="[{ type: 'email' }]"></form-textbox>
+          </dxi-item>
+          <dxi-item>
+            <form-textbox *dxTemplate mask="+1(000)000-0000" label="Home Phone" [(value)]="patient.homephone"
+              [validators]="[]"></form-textbox>
+          </dxi-item>
+          <dxi-item>
+            <form-textbox *dxTemplate mask="+1(000)000-0000" label="Office Phone" [(value)]="patient.officephone"
+              [validators]="[]"></form-textbox>
+          </dxi-item>
+          <dxi-item>
+            <form-textbox *dxTemplate mask="+1(000)000-0000" label="Mobile Phone" [(value)]="patient.mobilephone"
+              [validators]="[]"></form-textbox>
+          </dxi-item>
+        </dxi-item>
+
+        <dxi-item itemType="group" cssClass="second-group" caption="Other Details">
+          <dxo-col-count-by-screen [xs]="1" [sm]="2" [md]="2" [lg]="2"></dxo-col-count-by-screen>
+          <dxi-item>
+            <form-textbox *dxTemplate label="Race" [(value)]="patient.race"></form-textbox>
+          </dxi-item>
+          <dxi-item>
+            <form-textbox *dxTemplate label="Religion" [(value)]="patient.religion"></form-textbox>
+          </dxi-item>
+          <dxi-item>
+            <form-textbox *dxTemplate label="Citizenship" [(value)]="patient.citizenship"></form-textbox>
+          </dxi-item>
+          <dxi-item>
+            <form-selectbox *dxTemplate label="Is Hispanic" [(value)]="patient.ishispanic"
+              [dataSource]="patientishispanic" displayExpr="text" valueExpr="value"></form-selectbox>
+          </dxi-item>
+          <dxi-item>
+            <form-selectbox *dxTemplate label="Is Deceased" [(value)]="patient.isdeseased"
+              [dataSource]="patientisdeseased" displayExpr="text" valueExpr="value"></form-selectbox>
+          </dxi-item>
+          <dxi-item>
+            <form-datebox [label]="'Death Date'" [(value)]="patient.deathdate"></form-datebox>
+          </dxi-item>
+        </dxi-item>
+      </dxi-item>
+    </dx-form>
+  </dx-validation-group>
+</div>
+
