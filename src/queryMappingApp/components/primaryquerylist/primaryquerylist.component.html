@@ -1,6 +1,6 @@
 <div class="view-wrapper">
     <dx-data-grid class="grid" noDataText="" height="100%" [showBorders]="true" [showRowLines]="true"
-      [showColumnLines]="true"  [rowAlternationEnabled]="true"  [dataSource]="dataSource" (onRowDblClick)="onRowDblClick($event)">
+      [showColumnLines]="true"  [rowAlternationEnabled]="true"  [dataSource]="dataSource" (onRowDblClick)="rowDoubleClick($event)">
       <dxo-load-panel [showPane]="false"></dxo-load-panel>
       <dxo-scrolling mode="virtual"></dxo-scrolling>
       <dxo-sorting mode="multiple"></dxo-sorting>
@@ -9,11 +9,11 @@
       <dxo-search-panel [visible]="true" placeholder="Search"></dxo-search-panel>
       <dxo-toolbar>
         <dxi-item location="before">
-          <div class="grid-header">Master Query</div>
+          <div class="grid-header">Primary Query List</div>
         </dxi-item>
         <dxi-item location="before" locateInMenu="auto">
-          <dx-button text="Add Master Query" icon="plus" type="default" stylingMode="contained"
-            (onClick)="addMasterQuery()"></dx-button>
+          <dx-button text="Add Primary Query" icon="plus" type="default" stylingMode="contained"
+            (onClick)="addPrimaryQuery()"></dx-button>
         </dxi-item>
         <dxi-item location="after" locateInMenu="auto" showText="inMenu" widget="dxButton" [options]="{
   text: 'Refresh',
@@ -29,13 +29,10 @@
         <dxi-item name="columnChooserButton" locateInMenu="auto"></dxi-item>
         <dxi-item name="searchPanel" locateInMenu="auto"></dxi-item>
       </dxo-toolbar>
-      <dxi-column dataField="mapId" caption="Id" [minWidth]="150"></dxi-column>
+      <dxi-column dataField="QId" caption="Id" Width="100"></dxi-column>
       <dxi-column dataField="QueryName" caption="Query Name" [minWidth]="150"></dxi-column>
-      <dxi-column dataField="serviceRequestId" caption="Service Request Id" [minWidth]="150"></dxi-column>
-      <dxi-column dataField="patientQId" caption="Patient QId" [minWidth]="150"></dxi-column>
-      <dxi-column dataField="coverageQId" caption="Coverage QId" [minWidth]="150"></dxi-column>
-      <dxo-summary><dxi-total-item column="roleId" summaryType="count"> </dxi-total-item></dxo-summary>
+      <dxi-column dataField="serviceRequestQId" caption="Service Request QId" [minWidth]="150"></dxi-column>
+      <dxo-summary><dxi-total-item column="QId" summaryType="count"> </dxi-total-item></dxo-summary>
     </dx-data-grid>
   </div>
-  <masterquerydetail [(visible)]="isAddMasterQueryPopupVisible" titleText="Master Query Entry" (popupClosed)="onPopupClosed()" class="custom-popup-class"></masterquerydetail>
-  <masterquerydetail [(visible)]="isPopupVisible"  (popupClosed)="onMasterQueryClosed()"></masterquerydetail>
+  <primaryquerydetail [(visible)]="isAddPrimaryQueryPopupVisible" titleText="Primary Query Entry" (popupClosed)="onPopupClosed()" class="custom-popup-class"></primaryquerydetail>

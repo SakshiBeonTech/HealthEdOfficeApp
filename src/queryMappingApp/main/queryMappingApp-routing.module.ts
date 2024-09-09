@@ -7,7 +7,8 @@ import { LoginFormComponent } from '../components/login/login-form/login-form.co
 import { FormResetComponent } from '../components/login/form-reset/form-reset.component';
 import { CreateAccountFormComponent } from '../components/login/create-account-form/create-account-form.component';
 import { ChangePasswordFormComponent } from '../components/login/change-password-form/change-password-form.component';
-import { MasterQueryListComponent } from '../components/masterquerylist/masterquerylist.component';
+import { PrimaryQueryListComponent } from '../components/primaryquerylist/primaryquerylist.component';
+import { PrimaryQueryEditComponent } from '../components/primaryqueryedit/primaryqueryedit.component';
 
 const routes: Routes = [
   {
@@ -43,8 +44,13 @@ const routes: Routes = [
     component: SideNavOuterToolbarComponent,
     children: [
       {
-        path: 'masterquerylist',
-        component: MasterQueryListComponent,
+        path: 'primaryquerylist',
+        component: PrimaryQueryListComponent,
+        canActivate: [AuthGuardService],
+      },
+      {
+        path: 'primaryqueryedit/:mapId',
+        component: PrimaryQueryEditComponent,
         canActivate: [AuthGuardService],
       },
       

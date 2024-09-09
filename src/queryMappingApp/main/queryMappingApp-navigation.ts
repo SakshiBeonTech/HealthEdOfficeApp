@@ -6,8 +6,8 @@ export const navigation = [
     isExpanded:true,
     items: [
       {
-        text: 'MasterQuery',
-        path: '/masterquerylist',
+        text: 'PrimaryQuery',
+        path: '/primaryquerylist',
         
       },
     ]

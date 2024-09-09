@@ -1,0 +1,27 @@
+<dx-popup title="Associated Query" [(visible)]="visible" (onHidden)="close()" height="auto" width="auto"
+    class="popup-with-shadow">
+    <form>
+        <dx-form id="form">
+            <dxi-item>
+                <div class="masterquery-entry-buttons-container">
+                    <dx-button text="Cancel" stylingMode="contained" (click)="close()"></dx-button>
+                    <dx-button text="Save" stylingMode="contained" type="default" (click)="onSaveClick()"></dx-button>
+                </div>
+            </dxi-item>
+            <dxi-item itemType="group" cssClass="second-group" caption="Details">
+                <dxi-item itemType="group" [colSpan]="3" class="form-container">
+                    <dxo-col-count-by-screen [xs]="1" [sm]="3" [md]="3" [lg]="3"></dxo-col-count-by-screen>
+                    <dxi-item>
+                        <form-textbox *dxTemplate label="Main QId" [isEditing]="true"></form-textbox>
+                    </dxi-item>
+                    <dxi-item>
+                        <form-textbox *dxTemplate label="Query Id" [isEditing]="true"></form-textbox>
+                    </dxi-item>
+                    <dxi-item>
+                        <form-textbox *dxTemplate label="Resource name" [isEditing]="true"></form-textbox>
+                    </dxi-item>
+                </dxi-item>
+            </dxi-item>
+        </dx-form>
+    </form>
+</dx-popup>

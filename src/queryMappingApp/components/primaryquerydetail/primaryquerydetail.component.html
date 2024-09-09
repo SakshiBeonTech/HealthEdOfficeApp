@@ -1,4 +1,4 @@
-<dx-popup title="Master Query" [(visible)]="visible" (onHidden)="close()" height="auto" width="auto"
+<dx-popup title="Primary Query" [(visible)]="visible" (onHidden)="close()" height="auto" width="auto"
     class="popup-with-shadow">
     <form>
         <dx-form id="form">
@@ -10,21 +10,12 @@
             </dxi-item>
             <dxi-item itemType="group" cssClass="second-group" caption="Details">
                 <dxi-item itemType="group" [colSpan]="3" class="form-container">
-                    <dxo-col-count-by-screen [xs]="1" [sm]="3" [md]="3" [lg]="3"></dxo-col-count-by-screen>
+                    <dxo-col-count-by-screen [xs]="1" [sm]="2" [md]="2" [lg]="2"></dxo-col-count-by-screen>
                     <dxi-item>
                         <form-textbox *dxTemplate label="Query Name" [isEditing]="true"></form-textbox>
                     </dxi-item>
                     <dxi-item>
-                        <form-textbox *dxTemplate label="Service Request Id" [isEditing]="true"></form-textbox>
-                    </dxi-item>
-                    <dxi-item>
-                        <form-textbox *dxTemplate label="Coverage Query Id" [isEditing]="true"></form-textbox>
-                    </dxi-item>
-                    <dxi-item>
-                        <form-textbox *dxTemplate label="Patient Query Id" [isEditing]="true"></form-textbox>
-                    </dxi-item>
-                    <dxi-item>
-                        <form-textbox *dxTemplate label="Provider Query Id" [isEditing]="true"></form-textbox>
+                        <form-textbox *dxTemplate label="Service Request QId" [isEditing]="true"></form-textbox>
                     </dxi-item>
                 </dxi-item>
             </dxi-item>

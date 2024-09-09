@@ -2,24 +2,24 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, catchError, switchMap, throwError } from 'rxjs';
 import { environment } from 'src/environments/environment';
-import { MasterQuery } from '../dto/masterquery';
 import { AuthService } from './auth.service';
+import { PrimaryQuery } from '../dto/primaryquery';
 
 @Injectable()
-export class MasterQueryService {
-  private url = 'masterQueries';
+export class PrimaryQueryService {
+  private url = 'PrimaryQueries';
 
   constructor(private http: HttpClient, private authService: AuthService) {}
 
-  public getMasterQueries(): Observable<MasterQuery[]> {
-    return this.http.get<MasterQuery[]>(`${environment.apiUrl}/${this.url}`)
+  public getPrimaryQueries(): Observable<PrimaryQuery[]> {
+    return this.http.get<PrimaryQuery[]>(`${environment.apiUrl}/${this.url}`)
     .pipe(
       catchError((error) => {
         if (error.status === 401) {
           const token = this.authService.getToken();
           if (token && token !== 'undefined') {
             return this.authService.refreshToken().pipe(
-              switchMap(() => this.getMasterQueries()),
+              switchMap(() => this.getPrimaryQueries()),
               catchError((refreshError) => throwError(refreshError))
             );
           }
@@ -34,15 +34,15 @@ export class MasterQueryService {
     );
   }
 
-  public getMasterQuery(id: number): Observable<MasterQuery> {
-    return this.http.get<MasterQuery>(`${environment.apiUrl}/${this.url}/${id}`)
+  public getPrimaryQuery(id: number): Observable<PrimaryQuery> {
+    return this.http.get<PrimaryQuery>(`${environment.apiUrl}/${this.url}/${id}`)
     .pipe(
       catchError((error) => {
         if (error.status === 401) {
           const token = this.authService.getToken();
           if (token && token !== 'undefined') {
             return this.authService.refreshToken().pipe(
-              switchMap(() => this.getMasterQuery(id)),
+              switchMap(() => this.getPrimaryQuery(id)),
               catchError((refreshError) => throwError(refreshError))
             );
           }
@@ -57,15 +57,15 @@ export class MasterQueryService {
     );
   }
 
-  public createMasterQuery(objJson: MasterQuery): Observable<MasterQuery> {
-    return this.http.post<MasterQuery>(`${environment.apiUrl}/${this.url}`, objJson)
+  public createPrimaryQuery(objJson: PrimaryQuery): Observable<PrimaryQuery> {
+    return this.http.post<PrimaryQuery>(`${environment.apiUrl}/${this.url}`, objJson)
     .pipe(
       catchError((error) => {
         if (error.status === 401) {
           const token = this.authService.getToken();
           if (token && token !== 'undefined') {
             return this.authService.refreshToken().pipe(
-              switchMap(() => this.createMasterQuery(objJson)),
+              switchMap(() => this.createPrimaryQuery(objJson)),
               catchError((refreshError) => throwError(refreshError))
             );
           }
@@ -80,15 +80,15 @@ export class MasterQueryService {
     );
   }
 
-  public updateMasterQuery(id: number, objJson: MasterQuery): Observable<MasterQuery> {
-    return this.http.patch<MasterQuery>(`${environment.apiUrl}/${this.url}/${id}`, objJson)
+  public updatePrimaryQuery(id: number, objJson: PrimaryQuery): Observable<PrimaryQuery> {
+    return this.http.patch<PrimaryQuery>(`${environment.apiUrl}/${this.url}/${id}`, objJson)
     .pipe(
       catchError((error) => {
         if (error.status === 401) {
           const token = this.authService.getToken();
           if (token && token !== 'undefined') {
             return this.authService.refreshToken().pipe(
-              switchMap(() => this.updateMasterQuery(id, objJson)),
+              switchMap(() => this.updatePrimaryQuery(id, objJson)),
               catchError((refreshError) => throwError(refreshError))
             );
           }
@@ -103,15 +103,15 @@ export class MasterQueryService {
     );
   }
 
-  public deleteMasterQuery(id: number): Observable<MasterQuery> {
-    return this.http.delete<MasterQuery>(`${environment.apiUrl}/${this.url}/${id}`)
+  public deletePrimaryQuery(id: number): Observable<PrimaryQuery> {
+    return this.http.delete<PrimaryQuery>(`${environment.apiUrl}/${this.url}/${id}`)
     .pipe(
       catchError((error) => {
         if (error.status === 401) {
           const token = this.authService.getToken();
           if (token && token !== 'undefined') {
             return this.authService.refreshToken().pipe(
-              switchMap(() => this.deleteMasterQuery(id)),
+              switchMap(() => this.deletePrimaryQuery(id)),
               catchError((refreshError) => throwError(refreshError))
             );
           }

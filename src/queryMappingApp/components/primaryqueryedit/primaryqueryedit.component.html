@@ -1,0 +1,44 @@
+<form>
+    <dx-form id="form">
+        <dxi-item>
+            <div class="primaryquery-entry-buttons-container">
+                <dx-button text="Cancel" stylingMode="contained" (click)="close()"></dx-button>
+                <dx-button text="Save" stylingMode="contained" type="default" (click)="onSaveClick()"></dx-button>
+            </div>
+        </dxi-item>
+        <dxi-item itemType="group" cssClass="second-group" caption="Details">
+            <dxi-item itemType="group" [colSpan]="3" class="form-container">
+                <dxo-col-count-by-screen [xs]="1" [sm]="4" [md]="4" [lg]="4"></dxo-col-count-by-screen>
+                <dxi-item>
+                    <form-textbox *dxTemplate label="Query Name" [isEditing]="true"></form-textbox>
+                </dxi-item>
+                <dxi-item>
+                    <form-textbox *dxTemplate label="Service Request QId" [isEditing]="true"></form-textbox>
+                </dxi-item>
+            </dxi-item>
+        </dxi-item>
+        <dxi-item itemType="group" cssClass="second-group" caption="Associated query List">
+            <dx-data-grid id="myGrid" [focusedRowEnabled]="true" keyExpr="Id" [columnAutoWidth]="true">
+                <dxo-toolbar>
+                    <dxi-item location="before" locateInMenu="auto">
+                        <dx-button text="Add Associated Query" icon="plus" type="default" stylingMode="contained"
+                            (onClick)="addAssociatedQuery()"></dx-button>
+                    </dxi-item>
+                    <dxi-item location="before" locateInMenu="auto">
+                        <dx-button text="Delete" icon="remove" type="default" stylingMode="contained"></dx-button>
+                    </dxi-item>
+                </dxo-toolbar>
+                <dxi-column dataField="Id" caption="Id" [minWidth]="150">
+                </dxi-column>
+                <dxi-column dataField="MainQId" caption="Main QId" [minWidth]="150">
+                </dxi-column>
+                <dxi-column dataField="qid" caption="Query Id" [minWidth]="150">
+                </dxi-column>
+                <dxi-column dataField="resourcename" caption="Resource Name" [minWidth]="150">
+                </dxi-column>
+            </dx-data-grid>
+        </dxi-item>
+    </dx-form>
+</form>
+<associatedquerydetail [(visible)]="isAddassociatedQueryPopupVisible" titleText="Associated Query Entry"
+    (popupClosed)="onPopupClosed()" class="custom-popup-class"></associatedquerydetail>

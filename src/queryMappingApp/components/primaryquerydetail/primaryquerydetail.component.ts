@@ -11,6 +11,7 @@ import {
   DxValidationGroupComponent,
   DxButtonModule,
   DxPopupModule,
+  DxDataGridModule,
 } from 'devextreme-angular';
 
 import { FormTextboxModule } from '../common/form-textbox/form-textbox.component';
@@ -18,13 +19,13 @@ import { FormSelectboxModule } from '../common/form-selectbox/form-selectbox.com
 import { ScreenService } from 'src/queryMappingApp/services';
 
 @Component({
-  selector: 'masterquerydetail',
-  templateUrl: './masterquerydetail.component.html',
-  styleUrls: ['./masterquerydetail.component.scss'],
+  selector: 'primaryquerydetail',
+  templateUrl: './primaryquerydetail.component.html',
+  styleUrls: ['./primaryquerydetail.component.scss'],
   providers: [],
 })
 
-export class MasterQueryDetailComponent {
+export class PrimaryQueryDetailComponent {
   @Output() popupClosed: EventEmitter<void> = new EventEmitter<void>();
   @ViewChild('validationGroup', { static: true }) validationGroup: DxValidationGroupComponent;
   @Input() width = 480;
@@ -33,7 +34,6 @@ export class MasterQueryDetailComponent {
   @Output() visibleChange = new EventEmitter<boolean>();
 
   formData: any = {};
-
   userId: number;
   checkId: string = localStorage.getItem('loggedId');
 
@@ -42,7 +42,6 @@ export class MasterQueryDetailComponent {
   ) {
   }
   ngOnInit(): void {
-
   }
 
   isValid() {
@@ -51,8 +50,6 @@ export class MasterQueryDetailComponent {
 
   onSaveClick() {
   }
-
-
 
   close() {
     this.visible = false;
@@ -77,7 +74,7 @@ export class MasterQueryDetailComponent {
     FormSelectboxModule,
     CommonModule,
   ],
-  declarations: [MasterQueryDetailComponent],
-  exports: [MasterQueryDetailComponent],
+  declarations: [PrimaryQueryDetailComponent],
+  exports: [PrimaryQueryDetailComponent],
 })
-export class MasterQueryDetailModule { }
+export class PrimaryQueryDetailModule { }
