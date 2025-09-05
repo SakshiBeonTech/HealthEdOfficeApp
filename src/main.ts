@@ -3,14 +3,13 @@ import { enableProdMode } from '@angular/core';
 import { platformBrowserDynamic } from '@angular/platform-browser-dynamic';
 
 import { environment } from './environments/environment';
-import { QueryMappingAppModule } from './queryMappingApp/main/queryMappingApp.module';
-
+import { HealthEdOfficeAppModule } from './healthEdOfficeApp/main/healthEdOfficeApp.module';
 if (environment.production) {
   enableProdMode();
 }
 
 themes.initialized(() => {
-  platformBrowserDynamic().bootstrapModule(QueryMappingAppModule)
+  platformBrowserDynamic().bootstrapModule(HealthEdOfficeAppModule)
     .catch((err) => console.error(err));
 
 });

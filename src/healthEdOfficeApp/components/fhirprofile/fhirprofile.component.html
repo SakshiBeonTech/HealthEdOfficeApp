@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html ng-app="fhirApp">
+<head>
+    <title>FHIR US Core Profiles in AngularJS</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <script src="app.js"></script> <!-- AngularJS app file ko include karein -->
+</head>
+<body ng-controller="PatientController">
+    <h1>US Core Patient Management</h1>
+
+    <h2>Create Patient</h2>
+    <button ng-click="createPatient()">Create Patient</button>
+
+    <h2>Validate Patient</h2>
+    <input type="text" ng-model="patientToValidate" placeholder="Patient JSON for Validation">
+    <button (click)="validatePatientData(formData)">Validate Patient</button>
+
+    <h2>Get Patient by ID</h2>
+    <input type="text" ng-model="patientId" placeholder="Patient ID">
+    <button ng-click="getPatient(patientId)">Get Patient</button>
+    <pre>{{ patient | json }}</pre>
+
+    <h2>Search Patients by Name</h2>
+    <input type="text" ng-model="searchName" placeholder="Search Name">
+    <button ng-click="searchPatients(searchName)">Search Patients</button>
+    <ul>
+        <li ng-repeat="entry in searchResults">
+            {{ entry.resource.name[0].given[0] }} {{ entry.resource.name[0].family }} ({{ entry.resource.id }})
+        </li>
+    </ul>
+
+    <h2>Update Patient</h2>
+    <input type="text" ng-model="patient.id" placeholder="Patient ID (for update)">
+    <input type="text" ng-model="patient.name[0].given[0]" placeholder="First Name">
+    <input type="text" ng-model="patient.name[0].family" placeholder="Last Name">
+    <button ng-click="updatePatient()">Update Patient</button>
+
+</body>
+</html>

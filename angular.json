@@ -80,11 +80,11 @@
                 "bundleName": "theme-dark"
               },
               {
-                "input": "src/queryMappingApp/theme/styles/variables-light.scss",
+                "input": "src/healthEdOfficeApp/theme/styles/variables-light.scss",
                 "bundleName": "theme-light"
               },
               {
-                "input": "src/queryMappingApp/theme/styles/variables-dark.scss",
+                "input": "src/healthEdOfficeApp/theme/styles/variables-dark.scss",
                 "bundleName": "theme-dark"
               }
             ],
